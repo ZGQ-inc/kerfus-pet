@@ -77,6 +77,7 @@ data class KerfusUiState(
     val isSettingsOpen: Boolean = false,
     val isApplyingIcon: Boolean = false,
     val mqttStatus: MqttStatus = MqttStatus.OFF,
+    val mqttError: String = "",
     val bubble: BubbleMessage? = null,
     val batteryPct: Int = -1,
     val isCharging: Boolean = false,
@@ -95,4 +96,5 @@ sealed interface KerfusEvent {
     data object OpenDreamSettings : KerfusEvent
     data object RequestMicPermission : KerfusEvent
     data object RequestNotificationPermission : KerfusEvent
+    data object RequestLocalNetworkPermission : KerfusEvent
 }

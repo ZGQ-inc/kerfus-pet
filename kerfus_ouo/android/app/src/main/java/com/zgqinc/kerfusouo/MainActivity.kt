@@ -79,6 +79,12 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         ActivityResultContracts.RequestPermission()
     ) { /* Foreground service stays functional even if notification permission is declined */ }
 
+    private val localNetPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) viewModel.onLocalNetworkGranted()
+    }
+
     private val roleLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { /* System applies user's chosen default home app automatically */ }
@@ -153,6 +159,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                         KerfusEvent.OpenDreamSettings -> openDreamSettings()
                         KerfusEvent.RequestMicPermission -> requestMicOrEnable(manual = false)
                         KerfusEvent.RequestNotificationPermission -> requestNotificationIfNeeded()
+                        KerfusEvent.RequestLocalNetworkPermission -> requestLocalNetworkIfNeeded()
                     }
                 }
             }
@@ -162,6 +169,12 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 } else {
                     window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+            }
+
+            LaunchedEffect(uiState.settings.mqttEnabled) {
+                if (uiState.settings.mqttEnabled) {
+                    requestLocalNetworkIfNeeded()
                 }
             }
 
@@ -265,6 +278,17 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             ) == PackageManager.PERMISSION_GRANTED
             if (!granted) {
                 notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+    }
+
+    private fun requestLocalNetworkIfNeeded() {
+        // Android 17 (API 37) gates LAN IP sockets behind runtime ACCESS_LOCAL_NETWORK.
+        if (Build.VERSION.SDK_INT >= 37) {
+            val perm = "android.permission.ACCESS_LOCAL_NETWORK"
+            val granted = ContextCompat.checkSelfPermission(this, perm) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                localNetPermissionLauncher.launch(perm)
             }
         }
     }

@@ -72,6 +72,11 @@ class KerfusViewModel(application: Application) : AndroidViewModel(application) 
             }
         }
         viewModelScope.launch {
+            runtime.mqttError.collect { err ->
+                _uiState.update { it.copy(mqttError = err) }
+            }
+        }
+        viewModelScope.launch {
             runtime.bubble.collect { bubble ->
                 _uiState.update { it.copy(bubble = bubble) }
             }
@@ -192,7 +197,12 @@ class KerfusViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun saveHaMqttAndReconnect(transform: (UserSettings) -> UserSettings) {
+        _events.tryEmit(KerfusEvent.RequestLocalNetworkPermission)
         runtime.updateSettingsAndReconnect(transform)
+    }
+
+    fun onLocalNetworkGranted() {
+        runtime.reconnectMqtt()
     }
 
     fun testBubble() {

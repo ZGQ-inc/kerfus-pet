@@ -442,6 +442,13 @@ fun SettingsSheet(
                 MqttStatus.ERROR -> R.string.mqtt_status_error
             }
             HintText(stringResource(R.string.mqtt_status_fmt, stringResource(statusRes)))
+            if (state.mqttStatus == MqttStatus.ERROR && state.mqttError.isNotBlank()) {
+                Text(
+                    text = state.mqttError,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
 
             AnimatedVisibility(
                 visible = settings.mqttEnabled,

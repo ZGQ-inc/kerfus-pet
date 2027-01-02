@@ -53,6 +53,9 @@ class HaMqttBridge(
     private val _status = MutableStateFlow(MqttStatus.OFF)
     val status: StateFlow<MqttStatus> = _status.asStateFlow()
 
+    private val _lastError = MutableStateFlow("")
+    val lastError: StateFlow<String> = _lastError.asStateFlow()
+
     @Volatile private var client: MqttClient? = null
     @Volatile private var activeBaseTopic: String = "kerfus_ouo"
     @Volatile private var activeSignature: String = ""
@@ -67,7 +70,8 @@ class HaMqttBridge(
 
         if (!settings.mqttEnabled || cleanHost.isEmpty()) {
             activeSignature = ""
-            stopInternal()
+            stopInternal(publishOffline = true)
+            _lastError.value = ""
             _status.value = MqttStatus.OFF
             return
         }
@@ -75,7 +79,8 @@ class HaMqttBridge(
             return
         }
         activeSignature = sig
-        stopInternal()
+        // Skip publishing "offline" on reconnect so the old socket never races against the new "online".
+        stopInternal(publishOffline = false)
 
         val base = settings.mqttBaseTopic.trim().trimEnd('/').ifEmpty { "kerfus_ouo" }
         val discovery = settings.mqttDiscoveryPrefix.trim().trimEnd('/').ifEmpty { "homeassistant" }
@@ -97,12 +102,16 @@ class HaMqttBridge(
                     willPayload = "offline",
                     willRetain = true,
                     onMessage = { topic, payload -> handleIncoming(base, topic, payload) },
-                    onDisconnected = { disconnectedSignal.complete(Unit) },
+                    onDisconnected = { err ->
+                        if (err != null) _lastError.value = "${err.javaClass.simpleName}: ${err.message.orEmpty()}"
+                        disconnectedSignal.complete(Unit)
+                    },
                 )
                 try {
                     mqtt.connect()
                     client = mqtt
                     backoffMs = 2000L
+                    _lastError.value = ""
                     _status.value = MqttStatus.CONNECTED
 
                     mqtt.subscribe(
@@ -124,7 +133,8 @@ class HaMqttBridge(
                 } catch (e: CancellationException) {
                     mqtt.disconnectGracefully()
                     throw e
-                } catch (_: Throwable) {
+                } catch (e: Throwable) {
+                    _lastError.value = "${e.javaClass.simpleName}: ${e.message.orEmpty()}"
                     _status.value = MqttStatus.ERROR
                     mqtt.disconnectGracefully()
                 } finally {
@@ -176,11 +186,12 @@ class HaMqttBridge(
 
     fun stop() {
         activeSignature = ""
-        stopInternal()
+        stopInternal(publishOffline = true)
+        _lastError.value = ""
         _status.value = MqttStatus.OFF
     }
 
-    private fun stopInternal() {
+    private fun stopInternal(publishOffline: Boolean) {
         loopJob?.cancel()
         loopJob = null
         val c = client
@@ -188,7 +199,9 @@ class HaMqttBridge(
         if (c != null) {
             val base = activeBaseTopic
             scope.launch(Dispatchers.IO) {
-                runCatching { c.publish("$base/status", "offline", qos = 0, retain = true) }
+                if (publishOffline) {
+                    runCatching { c.publish("$base/status", "offline", qos = 0, retain = true) }
+                }
                 c.disconnectGracefully()
             }
         }

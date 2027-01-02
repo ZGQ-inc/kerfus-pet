@@ -119,6 +119,7 @@ class KerfusRuntime(private val app: Application) {
     )
 
     val mqttStatus: StateFlow<MqttStatus> = mqttBridge.status
+    val mqttError: StateFlow<String> = mqttBridge.lastError
 
     fun ensureInitialized() {
         if (initialized) return
