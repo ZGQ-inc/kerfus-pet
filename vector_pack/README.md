@@ -1,15 +1,15 @@
-# Kerfuś / BellaBot 全套 8 表情像素级矢量包
+# Kerfuś / BellaBot 全套 9 表情像素级矢量包
 
-均在**原生 `1920×1080`（零降采样）**下经亚像素 `0.5` 等值线 + Philip Schneider C1 三次贝塞尔拟合（`max_err = 0.50 px`，绝非粗糙折线 `approxPolyDP`），`01_idle` 与 `08_dizzy` 为纯参数化曲线。
-全部 8 个 WebM 均由真实 Chrome 内核直接逐帧读取对应 SVG 渲染编码（`1920×1080 / 24fps / VP9 / yuv420p`）。
+均在**原生 `1920×1080`（零降采样）**下经亚像素 `0.5` 等值线 + Philip Schneider C1 三次贝塞尔拟合（`max_err = 0.50 px`，绝非粗糙折线 `approxPolyDP`），`01_idle`、`08_dizzy` 与 `09_happy_4` 为纯参数化曲线。
+全部 9 个 WebM 均由真实 Chrome 内核直接逐帧读取对应 SVG 渲染编码（`1920×1080 / 24fps / VP9 / yuv420p`）。
 
 ```text
 vector_pack/
-├── svg/                  # 8 个 1920×1080 像素级平滑矢量 SVG
-├── webm/                 # 8 个 1920×1080、24 fps、VP9 无缝循环 WebM
-├── telegram_stickers/    # 8 个 512×288 黑底 VP9 WebM（Telegram 视频贴纸）
-├── telegram_emoji_100px/ # 8 个 100×100 透明 Alpha VP9 WebM（Telegram 动态 Emoji）
-├── telegram_tgs/         # 8 个 512×512 纯矢量 .tgs（Telegram 动态贴纸/Emoji）
+├── svg/                  # 9 个 1920×1080 像素级平滑矢量 SVG
+├── webm/                 # 9 个 1920×1080、24 fps、VP9 无缝循环 WebM
+├── telegram_stickers/    # 9 个 512×288 黑底 VP9 WebM（Telegram 视频贴纸）
+├── telegram_emoji_100px/ # 9 个 100×100 透明 Alpha VP9 WebM（Telegram 动态 Emoji）
+├── telegram_tgs/         # 9 个 512×512 纯矢量 .tgs（Telegram 动态贴纸/Emoji）
 └── README.md
 ```
 
@@ -23,9 +23,11 @@ vector_pack/
 | `06_angry_2` | Angry 2 暴怒青筋 | 222f / 9.250s | 520.6 KB | 1181 KB | 原生 1080p 亚像素 C1 三次贝塞尔 | 98.3%～98.8% | ≤1.0px / 1.0px / 2.0px |
 | `07_sleep` | Sleep 睡觉 | 104f / 4.333s | 216.3 KB | 1150 KB | 原生 1080p 贝塞尔 + 半透明蓝泡图层 | 96.7%～97.1% | 1.0px / 2.0px |
 | `08_dizzy` | Dizzy 眩晕转圈眼 | 96f / 4.000s | 38.0 KB | 1805 KB | 纯参数化阿基米德螺旋 + 1Hz 行波胡须 | 93.0%† | 对比 `2.png` 左眼 |
+| `09_happy_4` | Happy 4 笑眼大笑 | 56f / 2.333s | 313.6 KB | 333.6 KB | 纯参数化渐变半径三次贝塞尔（SMIL 无缝循环） | 93.0%‡ | 左眼 97.8% / 眉 98.7% / 下唇 U 92.7% |
 
 * `* 04_happy_3` 的 `f017` 单点噪声拉高了理论 `max`，其余过渡帧（含 `f022/f065` 淡入淡出灰圆高光）均已控制在 `p95 ≤ 1.4 px, max ≤ 4.1 px`。
 * `† 08_dizzy` 为左眼对比 `2.png` 的 IoU；已直接按 `24 fps / high` 读取原版 `Pudu Robotics...webm`（`1.55～3.55s`）复核旋转方向、相位差、嘴形与行波胡须。
+* `‡ 09_happy_4` 为峰值帧对比高清静态参考图的全脸 IoU（左眼由外 `r=24px` 向内 `r=14px` 平滑渐细，`1080p` 下唇底留 `70px` 安全余量）；动作节奏按 `24 fps` 录屏重建为 `idle` 圆环压扁 → 弧眼张嘴笑 → 呼吸微晃 → 闭眼回 `idle`。
 * `02_happy_1`（`f029` 基准）与 `04_happy_3`（`f013` 基准）已将首尾不匹配的 `Idle` 静止段对齐到各自表情基准帧，`02`～`06` 的 SMIL 离散关键帧均已在 `t=1` 闭合且首尾共享 `#f0`，消除回绕错位与微抖。
 * `07_sleep` 的 SVG 为单呼吸周期（`26f / 1.083s`），WebM 为 4 次完整呼吸（`104f / 4.333s`）。
 

@@ -1,17 +1,17 @@
 # kerfus-pet
 
-Kerfuś / BellaBot 全套 8 表情高清矢量资产包、Telegram 动态贴纸/表情包，以及受 `0u0` 启发制作的跨端互动电子宠物（Web + 原生 Android）。
+Kerfuś / BellaBot 全套 9 表情高清矢量资产包、Telegram 动态贴纸/表情包，以及受 `0u0` 启发制作的跨端互动电子宠物（Web + 原生 Android）。
 
 ## 目录结构
 
 ```text
 kerfus-pet/
 ├── vector_pack/
-│   ├── svg/                    # 8 个原生 1920×1080 像素级平滑矢量 SVG
-│   ├── webm/                   # 8 个 1920×1080、24 fps、VP9 无缝循环 WebM
-│   ├── telegram_stickers/      # 8 个 512×288 黑底 VP9 WebM（Telegram 视频贴纸）
-│   ├── telegram_emoji_100px/   # 8 个 100×100 透明 Alpha VP9 WebM（Telegram 动态 Emoji）
-│   └── telegram_tgs/           # 8 个 512×512 纯矢量 .tgs（Telegram Lottie 动态贴纸/Emoji）
+│   ├── svg/                    # 9 个原生 1920×1080 像素级平滑矢量 SVG
+│   ├── webm/                   # 9 个 1920×1080、24 fps、VP9 无缝循环 WebM
+│   ├── telegram_stickers/      # 9 个 512×288 黑底 VP9 WebM（Telegram 视频贴纸）
+│   ├── telegram_emoji_100px/   # 9 个 100×100 透明 Alpha VP9 WebM（Telegram 动态 Emoji）
+│   └── telegram_tgs/           # 9 个 512×512 纯矢量 .tgs（Telegram Lottie 动态贴纸/Emoji）
 ├── kerfus_ouo/
 │   ├── web/                    # 离线零依赖网页版（双击 index.html 即可运行）
 │   └── android/                # 原生 Kotlin + Jetpack Compose Android 工程（M3 / MVVM / DataStore）
@@ -63,12 +63,18 @@ kerfus-pet/
       <sub><code>08_dizzy</code> · Dizzy 眩晕</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="./vector_pack/svg/09_happy_4.svg" alt="09_happy_4 笑眼大笑" width="50%" /><br />
+      <sub><code>09_happy_4</code> · Happy 4 笑眼大笑</sub>
+    </td>
+  </tr>
 </table>
 
-## 全套 8 表情参数
+## 全套 9 表情参数
 
-- `02_happy_1`～`07_sleep` 均在原生 `1920×1080`（零降采样）下以亚像素 `0.5` 等值线 + Philip Schneider C1 三次贝塞尔拟合（`max_err = 0.50 px`），`01_idle` 与 `08_dizzy` 为纯参数化曲线。
-- 全部 8 个 `webm/` 均由 Chrome 内核逐帧渲染对应 SVG 编码导出（`1920×1080 / 24 fps / VP9 / yuv420p`）。
+- `02_happy_1`～`07_sleep` 均在原生 `1920×1080`（零降采样）下以亚像素 `0.5` 等值线 + Philip Schneider C1 三次贝塞尔拟合（`max_err = 0.50 px`），`01_idle`、`08_dizzy` 与 `09_happy_4` 为纯参数化曲线（`09_happy_4` 峰值轮廓由高清静态图变半径三次贝塞尔拟合，动作时序复刻自实拍视频）。
+- 全部 9 个 `webm/` 均由 Chrome 内核逐帧渲染对应 SVG 编码导出（`1920×1080 / 24 fps / VP9 / yuv420p`）。
 - 详细参数与边缘误差指标见 [`vector_pack/README.md`](./vector_pack/README.md)。
 
 | 编号 | 表情 | 1080p SVG / WebM | Telegram 视频贴纸 (`512×288`) | Telegram Emoji (`100×100` Alpha) | Telegram `.tgs` (`512×512` 60fps) |
@@ -81,6 +87,7 @@ kerfus-pet/
 | `06_angry_2` | Angry 2 暴怒斜切眼 + 脉冲 💢 | `222f / 9.250s` | `70f / 2.917s` | `70f / 2.917s` | `175f / 2.917s` |
 | `07_sleep` | Sleep 睡觉 + 半透明蓝泡 + `Z` | `104f / 4.333s` | `52f / 2.167s` | `52f / 2.167s` | `130f / 2.167s` |
 | `08_dizzy` | Dizzy 眩晕螺旋眼 + 1Hz 行波胡须 | `96f / 4.000s` | `70f / 2.917s` | `70f / 2.917s` | `175f / 2.917s` |
+| `09_happy_4` | Happy 4 笑眼弯弧 + 张嘴大笑 | `56f / 2.333s` | `56f / 2.334s` | `56f / 2.334s` | `140f / 2.333s` |
 
 ## 使用方式
 
