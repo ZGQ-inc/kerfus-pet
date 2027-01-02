@@ -44,6 +44,7 @@
     happy_1: '开心',
     happy_2: '歪头',
     happy_3: '星星眼',
+    happy_4: '大笑',
     angry_1: '生气',
     angry_2: '暴怒',
     sleep: '睡觉',
@@ -76,7 +77,8 @@
   const LOCK_HOLD_RANGE = {
     happy_1: [18, 22], // > < + tongue
     happy_2: [24, 38], // wink + sparkle
-    happy_3: [12, 46], // starry big eyes + tongue
+    happy_3: [12, 46], // starry big eyes + open mouth
+    happy_4: [10, 42], // laughing arch eyes + open mouth
     angry_1: [20, 48], // ±45.2° brows + pout
     angry_2: [12, 82], // chamfered angry eyes + pulsing 💢
   };
@@ -728,7 +730,8 @@
       if (state.expr !== 'idle') return;
       if (state.patDistAcc > 420 && prefs.mood <= 4) {
         state.patDistAcc = 0;
-        setExpression(Math.random() < 0.55 ? 'happy_1' : 'happy_3', 2.8, false, 'expressive');
+        const picks = ['happy_1', 'happy_3', 'happy_4'];
+        setExpression(picks[Math.floor(Math.random() * picks.length)], 2.8, false, 'expressive');
       }
     } else if (state.pointerMode === 'mouth') {
       const dptX = (e.clientX - state.downX) / drawScale;
@@ -786,7 +789,7 @@
         if (prefs.mood >= 15) {
           setExpression('angry_1', 3.2, false, 'snappy');
         } else {
-          const picks = ['happy_1', 'happy_2', 'happy_3'];
+          const picks = ['happy_1', 'happy_2', 'happy_3', 'happy_4'];
           setExpression(picks[Math.floor(Math.random() * picks.length)], 3.0, false, 'snappy');
           if (!prefs.staticMood) setMood(prefs.mood - 1);
         }
@@ -801,8 +804,8 @@
   // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
     if (dlg.open) return;
-    const exprOrder = ['idle', 'happy_1', 'happy_2', 'happy_3', 'angry_1', 'angry_2', 'sleep', 'dizzy'];
-    if (e.key >= '1' && e.key <= '8') {
+    const exprOrder = ['idle', 'happy_1', 'happy_2', 'happy_3', 'happy_4', 'angry_1', 'angry_2', 'sleep', 'dizzy'];
+    if (e.key >= '1' && e.key <= '9') {
       state.idleSeconds = 0;
       const key = exprOrder[Number(e.key) - 1];
       setExpression(key, key === 'idle' || key === 'sleep' ? 0 : 3.6);

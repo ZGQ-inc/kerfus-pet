@@ -10,6 +10,7 @@ enum class Expression(val id: String, @param:StringRes val labelRes: Int) {
     HAPPY_1("happy_1", R.string.expr_happy_1),
     HAPPY_2("happy_2", R.string.expr_happy_2),
     HAPPY_3("happy_3", R.string.expr_happy_3),
+    HAPPY_4("happy_4", R.string.expr_happy_4),
     ANGRY_1("angry_1", R.string.expr_angry_1),
     ANGRY_2("angry_2", R.string.expr_angry_2),
     SLEEP("sleep", R.string.expr_sleep),

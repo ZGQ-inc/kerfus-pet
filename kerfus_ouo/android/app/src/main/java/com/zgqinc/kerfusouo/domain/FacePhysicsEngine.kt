@@ -187,7 +187,8 @@ class FacePhysicsEngine {
         if (expr == Expression.IDLE && patDistAcc > 420f && settings.mood <= 4) {
             patDistAcc = 0f
             callbacks.onHaptic(22)
-            val pick = if (random.nextFloat() < 0.55f) Expression.HAPPY_1 else Expression.HAPPY_3
+            val picks = arrayOf(Expression.HAPPY_1, Expression.HAPPY_3, Expression.HAPPY_4)
+            val pick = picks[random.nextInt(picks.size)]
             setExpression(pick, poses, settings, callbacks, holdSec = 2.8f, notify = true, style = TransitionStyle.EXPRESSIVE)
         }
     }
@@ -241,7 +242,7 @@ class FacePhysicsEngine {
         if (settings.mood >= 15) {
             setExpression(Expression.ANGRY_1, poses, settings, callbacks, holdSec = 3.2f, notify = true, style = TransitionStyle.SNAPPY)
         } else {
-            val picks = arrayOf(Expression.HAPPY_1, Expression.HAPPY_2, Expression.HAPPY_3)
+            val picks = arrayOf(Expression.HAPPY_1, Expression.HAPPY_2, Expression.HAPPY_3, Expression.HAPPY_4)
             setExpression(picks[random.nextInt(picks.size)], poses, settings, callbacks, holdSec = 3.0f, notify = true, style = TransitionStyle.SNAPPY)
             if (!settings.staticMood && settings.mood > 0) callbacks.onMoodChanged(settings.mood - 1)
         }
@@ -495,6 +496,7 @@ class FacePhysicsEngine {
             Expression.HAPPY_1.id to 18..22,
             Expression.HAPPY_2.id to 24..38,
             Expression.HAPPY_3.id to 12..46,
+            Expression.HAPPY_4.id to 10..42,
             Expression.ANGRY_1.id to 20..48,
             Expression.ANGRY_2.id to 12..82,
         )

@@ -48,9 +48,9 @@ kerfus_ouo/
 ## Kerfuś 版映射与功能
 
 - **实时参数化待机（`idle`）**：基于 `01_idle` 圆角矩形环几何，实时眼神跟随、随机眨眼+弹性回弹、摸头半垂眼+心情提升、戳眼逐级生气（`angry_1` → `angry_2` 脉冲 💢）、点鼻随机开心、嘴部弹性拉伸、脸颊拖拽+腮红、倾斜眨眼、空闲漂移与自动睡觉。
-- **精确矢量关键帧（`happy_1` / `happy_2` / `happy_3` / `angry_1` / `angry_2` / `sleep`）**：直接从 `vector_pack/svg/` 提取的亚像素 C1 三次贝塞尔动作段（`kerfus_poses.json` / `kerfus-data.js`，双端共用）。
+- **精确矢量关键帧（`happy_1` / `happy_2` / `happy_3` / `happy_4` / `angry_1` / `angry_2` / `sleep`）**：直接从 `vector_pack/svg/` 提取的亚像素 C1 三次贝塞尔动作段（`kerfus_poses.json` / `kerfus-data.js`，双端共用）。
 - **实时眩晕（`dizzy`）**：纯参数化阿基米德螺旋逆时针旋转（相位差 `180°`）+ `1 Hz` 外传正弦波胡须，响应摇晃传感器、`S` 键或桌面快速左右拖拽。
-- **Android 架构（Jetpack Compose，v2.3.1）**：
+- **Android 架构（Jetpack Compose，v2.4.0）**：
   - **UI 与状态**：`ComponentActivity` + `enableEdgeToEdge()` + Material 3（`ModalBottomSheet`、关闭 `IconButton`、`FilterChip`、可拖拽 `KerfusSwitch`、连续顺滑 `Slider`），遵循单向数据流 MVVM（`KerfusViewModel` + `StateFlow<KerfusUiState>` + `SharedFlow<KerfusEvent>` + `collectAsStateWithLifecycle()`），随系统语言自动切换 English（默认）与简体中文（`values-zh`）。
   - **摇晃与倾斜**：按 `display.rotation` 将加速度计重映射至屏幕坐标（兼容横屏双向），经低通滤波分离重力与线性加速度并按时间归一化积分摇晃能量（无关采样率），附带面部轻微惯性晃动反馈；设置菜单提供 **“禁用摇晃眩晕”** 独立开关（默认开启摇晃）。
   - **交互与过渡动画**：直接触控（摸头、嘴部拉伸、捏脸、视线跟随、开关滑动、心情滑条拖动）保持 1:1 零延迟；关闭菜单与切换快捷表情统一走 `sheetState.hide()` 下滑退出（且切表情先即时触发表情反应再下滑收起）；自定义 `KerfusSwitch` 支持点击与横向拖拽（`Animatable` 连续落位 + 跨中点触感）；戳眼/点鼻/唤醒/摇晃眩晕及色块按下/选中态使用快速响应曲线（`0.12s` 三次缓出 / 高刚度弹簧）；主题配色/OLED/开关展开/自动回待机与入睡使用柔和过渡（`0.19s–0.36s`）。
@@ -59,7 +59,7 @@ kerfus_ouo/
 - **独立的 Material You (MDY) 配色、OLED 纯黑与主题图标（Android 12+）**：默认使用固定经典黑白配色与不带 `<monochrome>` 层的经典图标。二者在设置中**完全独立**：
   - **表情与菜单配色**：点击 **“壁纸 / Wallpaper”** 标签即可在固定预设与官方 M3 `dynamicDarkColorScheme` / `dynamicLightColorScheme` 之间平滑切换（不影响桌面图标），选中后会以 `AnimatedVisibility` 展开 **OLED 纯黑背景**开关（`#000000` 纯黑底色 + 深色高对比壁纸强调色，浅色系统模式下同样保持清晰可读）。
   - **主题/单色图标**：独立开关 **“Material You 主题图标”** 控制 `<activity-alias>` 切换 `ic_launcher_classic` 与 `ic_launcher_dynamic`（含 `system_neutral1`/`system_accent1` 与 Android 13+ `<monochrome>` 层）。切换时先落盘 DataStore 并弹出 Toast 提示，随后自动关闭应用以立即生效。
-- **Web 快捷键**：`1`–`8` 切换表情、`Space` 暂停/继续、`H` 显隐表情栏、`M` 打开设置、`S` 触发摇晃眩晕、`F` 全屏。
+- **Web 快捷键**：`1`–`9` 切换表情、`Space` 暂停/继续、`H` 显隐表情栏、`M` 打开设置、`S` 触发摇晃眩晕、`F` 全屏。
 
 ## 构建 Android APK
 
