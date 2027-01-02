@@ -46,10 +46,58 @@
     <string name="toggle_disable_mouth_stretch">Disable mouth stretch</string>
     <string name="toggle_disable_tilt_wink">Disable tilt wink (gravity)</string>
     <string name="toggle_disable_shake">Disable shake dizzy</string>
-    <string name="toggle_allow_sleep">Allow idle sleep (disable keep-on)</string>
+    <string name="toggle_allow_sleep">Allow idle sleep animation</string>
+    <string name="toggle_keep_screen_on">Keep screen on</string>
+    <string name="toggle_battery_link">Battery &amp; charging reactions</string>
     <string name="toggle_hide_corner_btn">Hide corner button (double-tap background)</string>
     <string name="toggle_show_toast">Show action toasts</string>
     <string name="label_mood_value">Mood: %1$d / 20</string>
+
+    <string name="section_system">System Mode</string>
+    <string name="toggle_home_mode">Enable home screen mode</string>
+    <string name="hint_home_mode">Opens the system default home app chooser when enabled.</string>
+    <string name="toggle_dream_mode">Charging screensaver (DreamService)</string>
+    <string name="hint_dream_mode">Opens system screensaver settings to select Kerfuś OuO.</string>
+    <string name="toggle_keep_alive">Background keep-alive (MQTT)</string>
+    <string name="hint_keep_alive">Runs a quiet foreground notification so MQTT stays connected.</string>
+
+    <string name="section_ha_mqtt">Home Assistant &amp; MQTT</string>
+    <string name="toggle_mqtt_enabled">Enable MQTT (HA Auto Discovery)</string>
+    <string name="mqtt_status_fmt">Status: %1$s</string>
+    <string name="mqtt_status_off">Disabled</string>
+    <string name="mqtt_status_connecting">Connecting…</string>
+    <string name="mqtt_status_connected">Connected</string>
+    <string name="mqtt_status_error">Disconnected (retrying)</string>
+    <string name="label_mqtt_host">Broker host</string>
+    <string name="label_mqtt_port">Port</string>
+    <string name="label_mqtt_user">Username (optional)</string>
+    <string name="label_mqtt_pass">Password (optional)</string>
+    <string name="label_mqtt_topic">Base topic</string>
+    <string name="label_mqtt_discovery">Discovery prefix</string>
+    <string name="toggle_mqtt_tls">Use TLS (port 8883)</string>
+    <string name="action_mqtt_reconnect">Save &amp; Reconnect</string>
+
+    <string name="label_ha_url">Home Assistant URL</string>
+    <string name="label_ha_token">Long-lived access token</string>
+    <string name="hint_ha_creds">Stored locally only (excluded from cloud backup). Used for voice assistant replies.</string>
+    <string name="toggle_bubble_enabled">Show MD3 message bubbles</string>
+    <string name="toggle_tts_enabled">Speak replies with system TTS</string>
+    <string name="toggle_voice_wake">Voice wake assistant</string>
+    <string name="hint_voice_wake">Uses system SpeechRecognizer (e.g. hey bella, bella, hey kerfus, 小贝小贝, 科夫科夫).</string>
+    <string name="label_wake_words">Wake words (comma-separated)</string>
+    <string name="action_voice_talk">Talk now</string>
+    <string name="action_test_bubble">Test bubble</string>
+    <string name="msg_listening">Listening…</string>
+    <string name="msg_thinking">Asking Home Assistant…</string>
+    <string name="msg_test_bubble">Meow! Bubble and TTS are ready.</string>
+    <string name="msg_ha_unconfigured">Set Home Assistant URL &amp; token in Settings first.</string>
+    <string name="msg_ha_error">Home Assistant error: %1$s</string>
+    <string name="msg_mic_denied">Microphone permission is required for voice wake.</string>
+    <string name="msg_voice_unavailable">System speech recognition is unavailable on this device.</string>
+
+    <string name="notif_channel_name">MQTT Keep-Alive</string>
+    <string name="notif_title">Kerfuś OuO active</string>
+    <string name="notif_stop">Stop</string>
 
     <string name="toast_poked_eye">Ouch! Poked an eye</string>
     <string name="toast_icon_applying_close">Closing app automatically to apply the new launcher icon…</string>

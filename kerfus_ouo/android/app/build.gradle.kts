@@ -11,8 +11,8 @@ android {
         applicationId = "com.zgqinc.kerfusouo"
         minSdk = 24
         targetSdk = 37
-        versionCode = 8
-        versionName = "2.4.0"
+        versionCode = 9
+        versionName = "2.5.0"
 
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")

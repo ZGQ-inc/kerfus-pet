@@ -109,7 +109,7 @@ kerfus-pet/
 - **设置项**：锁定表情、固定心情、禁用嘴部拉伸、禁用倾斜眨眼、允许挂机睡觉、自动淡出角标、操作提示 Toast 开关（默认关闭）、心情滑条（`0–20`）与 6 套配色预设。
 
 ### 3. Kerfuś OuO Android 原生版（Kotlin + Jetpack Compose）
-采用主流原生架构重构：**Kotlin + Jetpack Compose + Material 3 + MVVM / `StateFlow` / `SharedFlow` + Jetpack DataStore Preferences + Gradle Kotlin DSL（Version Catalog）**，`compileSdk 37` / `minSdk 24` / `targetSdk 37`（Release 开启 R8 压缩混淆与资源收缩，内置 `armeabi-v7a`、`arm64-v8a`、`x86`、`x86_64` 四大架构），`sensorLandscape` 沉浸式全屏。支持 `withFrameNanos` 驱动的 Compose `Canvas` 矢量渲染、按交互意图分级的过渡动画（触控/戳眼/唤醒快速缓出，主题/OLED/睡眠平滑过渡）、加速度计摇晃眩晕、重力倾斜眨眼、震动反馈、`FLAG_KEEP_SCREEN_ON`、桌面长按快捷表情（`shortcuts.xml`）、**随系统语言自动切换中/英文（默认 English + `values-zh` 简体中文）**，以及**相互独立的 Material You (MDY) 壁纸取色（含展开式 OLED 纯黑开关）与主题/单色自适应图标开关**。
+采用主流原生架构重构：**Kotlin + Jetpack Compose + Material 3 + MVVM / `StateFlow` / `SharedFlow` + Jetpack DataStore Preferences + Gradle Kotlin DSL（Version Catalog）**，`compileSdk 37` / `minSdk 24` / `targetSdk 37`（Release 开启 R8 压缩混淆与资源收缩，内置 `armeabi-v7a`、`arm64-v8a`、`x86`、`x86_64` 四大架构），`sensorLandscape` 沉浸式全屏。支持 `withFrameNanos` 驱动的 Compose `Canvas` 矢量渲染、分级过渡动画、加速度计摇晃眩晕、重力倾斜眨眼、震动反馈、**屏幕常亮 / 电量与充电联动**、桌面长按快捷表情（`shortcuts.xml`）、**随系统语言自动切换中/英文（默认 English + `values-zh` 简体中文）**、**相互独立的 Material You (MDY) 壁纸取色（含 OLED 纯黑开关）与主题/单色自适应图标开关**，以及 **桌面主屏幕开关、AOSP 原生 `DreamService` 充电屏保、可选前台保活、零依赖 MQTT 3.1.1（HA 自动发现）、MD3 消息气泡 + 系统 TTS，与关键词语音唤醒联动 Home Assistant 对话 API**。
 
 在已安装 Android SDK（`platforms/android-37.0` + `build-tools 36.1.0`）、JDK 17/21、Gradle（自动查找 `gradlew.bat`、`PATH` 或本机缓存的 Gradle 9.8.0）与可选 `bundletool` 的 Windows 环境下可一键构建签名的 Release `.apk`、`.aab` 及根目录平铺 Split `.apks`（`base.apk` + `split_config.*.apk`；通过 `RELEASE_STORE_FILE`、`RELEASE_STORE_PASSWORD`、`RELEASE_KEY_ALIAS`、`RELEASE_KEY_PASSWORD` 环境变量指定正式签名）：
 

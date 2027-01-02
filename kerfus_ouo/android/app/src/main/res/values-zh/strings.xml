@@ -46,10 +46,58 @@
     <string name="toggle_disable_mouth_stretch">禁用嘴部拉伸</string>
     <string name="toggle_disable_tilt_wink">禁用倾斜眨眼（重力）</string>
     <string name="toggle_disable_shake">禁用摇晃眩晕</string>
-    <string name="toggle_allow_sleep">允许挂机睡觉（关闭常亮）</string>
+    <string name="toggle_allow_sleep">允许挂机睡觉动画</string>
+    <string name="toggle_keep_screen_on">屏幕常亮</string>
+    <string name="toggle_battery_link">电量与充电联动</string>
     <string name="toggle_hide_corner_btn">隐藏右上角按钮（双击空白打开）</string>
     <string name="toggle_show_toast">显示 Toast</string>
     <string name="label_mood_value">心情值：%1$d / 20</string>
+
+    <string name="section_system">系统模式</string>
+    <string name="toggle_home_mode">设为桌面主屏幕</string>
+    <string name="hint_home_mode">开启后自动弹出系统主屏幕选择框。</string>
+    <string name="toggle_dream_mode">充电屏保（DreamService）</string>
+    <string name="hint_dream_mode">打开系统屏保设置，选择 Kerfuś OuO。</string>
+    <string name="toggle_keep_alive">后台保活（保持 MQTT）</string>
+    <string name="hint_keep_alive">开启静音前台通知，避免后台断开 MQTT 连接。</string>
+
+    <string name="section_ha_mqtt">Home Assistant 与 MQTT</string>
+    <string name="toggle_mqtt_enabled">启用 MQTT（HA 自动发现）</string>
+    <string name="mqtt_status_fmt">连接状态：%1$s</string>
+    <string name="mqtt_status_off">未启用</string>
+    <string name="mqtt_status_connecting">连接中…</string>
+    <string name="mqtt_status_connected">已连接</string>
+    <string name="mqtt_status_error">已断开（自动重连中）</string>
+    <string name="label_mqtt_host">Broker 地址</string>
+    <string name="label_mqtt_port">端口</string>
+    <string name="label_mqtt_user">用户名（可选）</string>
+    <string name="label_mqtt_pass">密码（可选）</string>
+    <string name="label_mqtt_topic">基础主题</string>
+    <string name="label_mqtt_discovery">HA 发现前缀</string>
+    <string name="toggle_mqtt_tls">启用 TLS（通常 8883）</string>
+    <string name="action_mqtt_reconnect">保存并重连</string>
+
+    <string name="label_ha_url">Home Assistant 地址</string>
+    <string name="label_ha_token">长期访问令牌（LLAT）</string>
+    <string name="hint_ha_creds">仅保存在本机并排除云备份，用于语音助手转发至 HA 对话接口。</string>
+    <string name="toggle_bubble_enabled">显示 MD3 消息气泡</string>
+    <string name="toggle_tts_enabled">启用系统 TTS 朗读</string>
+    <string name="toggle_voice_wake">语音唤醒助手</string>
+    <string name="hint_voice_wake">调用系统语音识别，支持 hey bella / bella / hey kerfus / 小贝小贝 / 科夫科夫。</string>
+    <string name="label_wake_words">唤醒词（逗号分隔）</string>
+    <string name="action_voice_talk">立刻说话</string>
+    <string name="action_test_bubble">测试气泡</string>
+    <string name="msg_listening">在听呢…</string>
+    <string name="msg_thinking">正在请求 Home Assistant…</string>
+    <string name="msg_test_bubble">喵！消息气泡与 TTS 已就绪。</string>
+    <string name="msg_ha_unconfigured">请先在设置中填写 Home Assistant 地址和长期访问令牌。</string>
+    <string name="msg_ha_error">Home Assistant 请求失败：%1$s</string>
+    <string name="msg_mic_denied">语音唤醒需要麦克风权限。</string>
+    <string name="msg_voice_unavailable">当前设备没有可用的系统语音识别服务。</string>
+
+    <string name="notif_channel_name">MQTT 后台保活</string>
+    <string name="notif_title">Kerfuś OuO 运行中</string>
+    <string name="notif_stop">停止</string>
 
     <string name="toast_poked_eye">戳到眼睛啦</string>
     <string name="toast_icon_applying_close">应用将自动关闭以应用新图标…</string>

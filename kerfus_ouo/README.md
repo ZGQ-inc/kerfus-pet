@@ -50,8 +50,14 @@ kerfus_ouo/
 - **实时参数化待机（`idle`）**：基于 `01_idle` 圆角矩形环几何，实时眼神跟随、随机眨眼+弹性回弹、摸头半垂眼+心情提升、戳眼逐级生气（`angry_1` → `angry_2` 脉冲 💢）、点鼻随机开心、嘴部弹性拉伸、脸颊拖拽+腮红、倾斜眨眼、空闲漂移与自动睡觉。
 - **精确矢量关键帧（`happy_1` / `happy_2` / `happy_3` / `happy_4` / `angry_1` / `angry_2` / `sleep`）**：直接从 `vector_pack/svg/` 提取的亚像素 C1 三次贝塞尔动作段（`kerfus_poses.json` / `kerfus-data.js`，双端共用）。
 - **实时眩晕（`dizzy`）**：纯参数化阿基米德螺旋逆时针旋转（相位差 `180°`）+ `1 Hz` 外传正弦波胡须，响应摇晃传感器、`S` 键或桌面快速左右拖拽。
-- **Android 架构（Jetpack Compose，v2.4.0）**：
-  - **UI 与状态**：`ComponentActivity` + `enableEdgeToEdge()` + Material 3（`ModalBottomSheet`、关闭 `IconButton`、`FilterChip`、可拖拽 `KerfusSwitch`、连续顺滑 `Slider`），遵循单向数据流 MVVM（`KerfusViewModel` + `StateFlow<KerfusUiState>` + `SharedFlow<KerfusEvent>` + `collectAsStateWithLifecycle()`），随系统语言自动切换 English（默认）与简体中文（`values-zh`）。
+- **Android 架构（Jetpack Compose，v2.5.0）**：
+  - **UI 与状态**：`ComponentActivity` + `enableEdgeToEdge()` + Material 3（`ModalBottomSheet`、关闭 `IconButton`、`FilterChip`、可拖拽 `KerfusSwitch`、连续顺滑 `Slider`、MD3 `MessageBubbleOverlay` 通知气泡），遵循单向数据流 MVVM（`KerfusViewModel` + Application 级共享 `KerfusRuntime` + `StateFlow` + `SharedFlow` + `collectAsStateWithLifecycle()`），随系统语言自动切换 English（默认）与简体中文（`values-zh`）。
+  - **系统模式与供电联动**：
+    - **桌面主屏幕开关**（默认关闭 `<activity-alias .LauncherHome>`）：开启后自动拉起系统 `ROLE_HOME` / 默认桌面选择器，主屏幕形态下拦截返回键。
+    - **充电屏保**：原生 AOSP `KerfusDreamService`（带防烧屏缓慢微移与 OLED 纯黑底），设置项一键跳转系统屏保选择。
+    - **屏幕常亮 & 电量联动 & 后台保活**：独立 `keepScreenOn` 控制 `FLAG_KEEP_SCREEN_ON`；电量联动支持插电大笑、满电星星眼、低电生气；`KerfusKeepAliveService`（`specialUse` 静音前台通知）保持 MQTT 常连。
+  - **Home Assistant 与 MQTT 3.1.1**：内置零第三方依赖纯 Kotlin MQTT 客户端（TCP/TLS、LWT、QoS 0/1、指数退避重连），自动发布 **MQTT Auto Discovery**（`select` 表情、`number` 心情、`switch` 锁定/常亮/OLED/摇晃/TTS/气泡、`button` 眨眼/眩晕、`sensor` 表情/电量/交互/语音指令、`binary_sensor` 充电）；支持 `<base>/notify/set`（纯文本或 JSON）弹窗气泡与 `<base>/tts/set` 系统 TTS 播报。DataStore 凭据文件已通过 `backup_rules.xml` / `data_extraction_rules.xml` 排除云备份。
+  - **语音唤醒与 HA 对话**：基于系统 `SpeechRecognizer` 识别关键词（默认 `hey bella, bella, hey kerfus, kerfus, 小贝小贝, 科夫科夫`，可自定义），通过长期访问令牌（LLAT）调用 `POST <haUrl>/api/conversation/process`，回复显示于 MD3 气泡并可选系统 TTS 播报。
   - **摇晃与倾斜**：按 `display.rotation` 将加速度计重映射至屏幕坐标（兼容横屏双向），经低通滤波分离重力与线性加速度并按时间归一化积分摇晃能量（无关采样率），附带面部轻微惯性晃动反馈；设置菜单提供 **“禁用摇晃眩晕”** 独立开关（默认开启摇晃）。
   - **交互与过渡动画**：直接触控（摸头、嘴部拉伸、捏脸、视线跟随、开关滑动、心情滑条拖动）保持 1:1 零延迟；关闭菜单与切换快捷表情统一走 `sheetState.hide()` 下滑退出（且切表情先即时触发表情反应再下滑收起）；自定义 `KerfusSwitch` 支持点击与横向拖拽（`Animatable` 连续落位 + 跨中点触感）；戳眼/点鼻/唤醒/摇晃眩晕及色块按下/选中态使用快速响应曲线（`0.12s` 三次缓出 / 高刚度弹簧）；主题配色/OLED/开关展开/自动回待机与入睡使用柔和过渡（`0.19s–0.36s`）。
   - **数据与系统集成**：`Jetpack DataStore Preferences` 异步持久化、`Dispatchers.IO` 异步解析 `kerfus_poses.json`、`sensorLandscape` 沉浸式全屏、`FLAG_KEEP_SCREEN_ON`、震动反馈、长按桌面图标快捷表情（`shortcuts.xml`），并配备默认关闭的 **Toast 操作提示开关**。

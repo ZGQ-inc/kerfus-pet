@@ -48,9 +48,9 @@ if (Test-Path (Join-Path $RepoRoot ".git")) {
     $DestDir = $OutRoot
 }
 
-$FinalApk  = Join-Path $DestDir "KerfusOuO-2.4.0.apk"
-$FinalAab  = Join-Path $DestDir "KerfusOuO-2.4.0.aab"
-$FinalApks = Join-Path $DestDir "KerfusOuO-2.4.0.apks"
+$FinalApk  = Join-Path $DestDir "KerfusOuO-2.5.0.apk"
+$FinalAab  = Join-Path $DestDir "KerfusOuO-2.5.0.aab"
+$FinalApks = Join-Path $DestDir "KerfusOuO-2.5.0.apks"
 
 Copy-Item -LiteralPath $BuiltApk -Destination $FinalApk -Force
 Copy-Item -LiteralPath $BuiltAab -Destination $FinalAab -Force
